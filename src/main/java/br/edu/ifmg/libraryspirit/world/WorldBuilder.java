@@ -26,6 +26,9 @@ import br.edu.ifmg.libraryspirit.items.Theme;
  * @version 1.0
  */
 public class WorldBuilder {
+    /** Cria um construtor de mapa. Use {@link #build()} para gerar as salas. */
+    public WorldBuilder() {
+    }
 
     /**
      * Cria as cinco salas da biblioteca e liga as saídas.

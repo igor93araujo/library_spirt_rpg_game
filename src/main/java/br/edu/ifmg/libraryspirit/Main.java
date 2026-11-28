@@ -28,6 +28,9 @@ import br.edu.ifmg.libraryspirit.world.WorldBuilder;
  * @version 1.0
  */
 public class Main {
+    /** Construtor padrão. A classe só é usada pelo método {@link #main(String[])}. */
+    public Main() {
+    }
 
     /**
      * Monta o jogo e inicia a partida.
@@ -53,7 +56,7 @@ public class Main {
             commandWords.register(action, new DodgeCommand(output, player, action, greatTome));
         }
 
-        commandWords.register("ajuda", new HelpCommand(output, commandWords));
+        commandWords.register("ajuda", new HelpCommand(output));
         commandWords.register("sair", new QuitCommand(output));
 
         new Game(new Parser(), output, commandWords, player).play();

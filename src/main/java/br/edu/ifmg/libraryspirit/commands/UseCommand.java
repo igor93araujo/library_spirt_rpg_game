@@ -27,7 +27,7 @@ public class UseCommand implements Command {
     private final Player player;
 
     /**
-     * Chefe final compartilhado pelos comando.
+     * Chefe final compartilhado pelos comandos.
      */
     private final GreatTome greatTome;
 
@@ -36,6 +36,7 @@ public class UseCommand implements Command {
      *
      * @param output onde as mensagens serão exibidas
      * @param player jogador que vai usar o item
+     * @param greatTome chefe final compartilhado pelos comandos, ou {@code null}
      */
     public UseCommand(Output output, Player player, GreatTome greatTome) {
         this.output = output;
@@ -43,6 +44,12 @@ public class UseCommand implements Command {
         this.greatTome = greatTome;
     }
 
+    /**
+     * Cria o comando de usar sem chefe final.
+     *
+     * @param output onde as mensagens serão exibidas
+     * @param player jogador que vai usar o item
+     */
     public UseCommand(Output output, Player player) {
         this(output, player, null);
     }

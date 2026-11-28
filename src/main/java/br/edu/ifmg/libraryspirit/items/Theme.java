@@ -18,6 +18,11 @@ public enum Theme {
     /** Nome do tema como o jogador digita (sem acentos). */
     private final String displayName;
 
+    /**
+     * Cria um tema com o nome que o jogador digita.
+     *
+     * @param displayName nome do tema, sem acentos
+     */
     Theme(String displayName) {
         this.displayName = displayName;
     }

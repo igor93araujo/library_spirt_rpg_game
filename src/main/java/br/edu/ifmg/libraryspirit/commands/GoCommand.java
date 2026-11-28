@@ -1,6 +1,7 @@
 package br.edu.ifmg.libraryspirit.commands;
 
 import br.edu.ifmg.libraryspirit.characters.Player;
+import br.edu.ifmg.libraryspirit.characters.Threat;
 import br.edu.ifmg.libraryspirit.ui.Output;
 import br.edu.ifmg.libraryspirit.world.Door;
 import br.edu.ifmg.libraryspirit.world.Room;
@@ -23,7 +24,7 @@ public class GoCommand implements Command {
     /** Jogador que será movido. */
     private final Player player;
 
-    /** chefe final da biblioteca.*/
+    /** Chefe final da biblioteca, compartilhado pelos comandos. */
     private  final GreatTome greatTome;
 
     /**
@@ -31,12 +32,19 @@ public class GoCommand implements Command {
      *
      * @param output onde as mensagens serão exibidas
      * @param player jogador que será movido
+     * @param greatTome chefe final compartilhado pelos comandos
      */
     public GoCommand(Output output, Player player, GreatTome greatTome) {
         this.output = output;
         this.player = player;
         this.greatTome = greatTome;
     }
+    /**
+     * Cria o comando de movimento com um Grande Tomo novo (útil em testes).
+     *
+     * @param output onde as mensagens serão exibidas
+     * @param player jogador que será movido
+     */
     public GoCommand(Output output, Player player) {
         this(output, player, new GreatTome());
     }
@@ -89,14 +97,14 @@ public class GoCommand implements Command {
             if (stage.hasActiveThreat()) {
                 output.println(stage.getCurrentThreat().getDescription());
             } else {
-                output.println("As ameaças terminaram. Use a página mágica correspondente.");
+                output.println(SealingStage.THREATS_DONE_MESSAGE);
             }
         }
 
         if (next.hasActiveThreat()) {
             output.println();
             output.println(next.getThreat().getDescription());
-            output.println("Reaja: desviar, pular, abaixar ou esconder.");
+            output.println(Threat.REACT_PROMPT);
         }
 
         return false;

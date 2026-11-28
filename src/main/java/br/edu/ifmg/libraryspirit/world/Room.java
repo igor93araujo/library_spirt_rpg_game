@@ -41,11 +41,13 @@ public class Room {
     /** Posição da ameaça atual na lista. */
     private int currentThreat = 0;
 
-    /** indica se está na sala contém o chefe final.*/
+    /** Indica se a sala contém o chefe final.*/
     private boolean bossRoom = false;
 
     /**
      * Define se esta sala contém o chefe final.
+     *
+     * @param bossRoom {@code true} se a sala for a do chefe final
      */
     public void setBossRoom(boolean bossRoom) {
         this.bossRoom = bossRoom;
@@ -53,6 +55,8 @@ public class Room {
 
     /**
      * Verifica se esta é a sala do chefe final.
+     *
+     * @return {@code true} se for a sala do chefe
      */
     public boolean isBossRoom() {
         return bossRoom;

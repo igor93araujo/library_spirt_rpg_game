@@ -28,7 +28,7 @@ public class DodgeCommand implements Command {
     private final Player player;
 
     /**
-     * chefe final compartilhando pelos comandos do jogo.
+     * Chefe final compartilhado pelos comandos do jogo.
      */
     private final GreatTome greatTome;
 
@@ -43,6 +43,7 @@ public class DodgeCommand implements Command {
      * @param output onde as mensagens serão exibidas
      * @param player jogador que reage
      * @param action ação que este comando representa
+     * @param greatTome chefe final compartilhado pelos comandos
      */
     public DodgeCommand(Output output, Player player, String action, GreatTome greatTome) {
         this.output = output;
@@ -96,7 +97,7 @@ public class DodgeCommand implements Command {
                 return false;
             }
 
-            output.println("As ameaças terminaram. Use a página mágica correspondente.");
+            output.println(SealingStage.THREATS_DONE_MESSAGE);
             return false;
         }
         if (!room.hasActiveThreat()) {
@@ -123,7 +124,7 @@ public class DodgeCommand implements Command {
         if (room.hasActiveThreat()) {
             output.println();
             output.println(room.getThreat().getDescription());
-            output.println("Reaja: desviar, pular, abaixar ou esconder.");
+            output.println(Threat.REACT_PROMPT);
         }
         return false;
     }
