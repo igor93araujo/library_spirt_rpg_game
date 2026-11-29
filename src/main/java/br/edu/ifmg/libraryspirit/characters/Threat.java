@@ -15,6 +15,9 @@ public class Threat {
     public static final List<String> VALID_ACTIONS =
             List.of("desviar", "pular", "abaixar", "esconder");
 
+    /** Frase exibida depois da descrição de uma ameaça, lembrando as ações possíveis. */
+    public static final String REACT_PROMPT = "Reaja: desviar, pular, abaixar ou esconder.";
+
     /** Texto exibido ao jogador quando a ameaça aparece. */
     private final String description;
 

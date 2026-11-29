@@ -1,31 +1,62 @@
 package br.edu.ifmg.libraryspirit.commands;
 
-import br.edu.ifmg.libraryspirit.game.CommandWords;
 import br.edu.ifmg.libraryspirit.ui.Output;
 
 /**
- * Comando "ajuda": lembra o jogador do objetivo e lista os comandos disponíveis.
+ * Comando "ajuda": lembra o jogador do objetivo e explica cada ação possível,
+ * com um exemplo de uso.
  *
  * @author Grupo O Espírito da Biblioteca
- * @version 1.0
+ * @version 2.0
  */
 public class HelpCommand implements Command {
 
+    /** Texto de ajuda exibido ao jogador. */
+    static final String HELP_TEXT = """
+            Você é o espírito guardião da biblioteca.
+            Recolha as páginas mágicas e sele o Grande Tomo.
+
+            Ações possíveis:
+
+              ir <direção>         Anda para outra sala (norte, sul, leste ou oeste).
+                                   ex: ir oeste
+
+              olhar                Mostra a sala, os itens que há nela e as saídas.
+                                   ex: olhar
+
+              pegar <item>         Guarda um item da sala no inventário.
+                                   ex: pegar chave de bronze
+
+              usar <item>          Usa um item que você carrega.
+                                   ex: usar marcador de vida
+
+              inventario           Lista os itens que você carrega.
+                                   ex: inventario
+
+              status               Mostra suas vidas, o escudo e os itens.
+                                   ex: status
+
+              responder <texto>    Responde ao enigma de uma porta trancada.
+                                   ex: responder machado de assis
+
+              desviar, pular,      Reage a uma ameaça. Cada ameaça tem uma
+              abaixar, esconder    única reação certa. Errar custa uma vida.
+                                   ex: pular
+
+              ajuda                Mostra esta lista.
+
+              sair                 Encerra o jogo.""";
+
     /** Onde as mensagens são exibidas. */
     private final Output output;
-
-    /** Comandos do jogo, usados para montar a lista de palavras. */
-    private final CommandWords commandWords;
 
     /**
      * Cria o comando de ajuda.
      *
      * @param output onde a ajuda será exibida
-     * @param commandWords comandos do jogo que serão listados
      */
-    public HelpCommand(Output output, CommandWords commandWords) {
+    public HelpCommand(Output output) {
         this.output = output;
-        this.commandWords = commandWords;
     }
 
     /**
@@ -36,10 +67,7 @@ public class HelpCommand implements Command {
      */
     @Override
     public boolean execute(String argument) {
-        output.println("Você é o espírito guardião da biblioteca.");
-        output.println("Recolha as páginas mágicas e sele o Grande Tomo.");
-        output.println();
-        output.println("Comandos: " + commandWords.getAllWords());
+        output.println(HELP_TEXT);
         return false;
     }
 }

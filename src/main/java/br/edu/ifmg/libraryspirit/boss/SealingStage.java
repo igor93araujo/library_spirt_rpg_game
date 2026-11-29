@@ -5,16 +5,34 @@ import br.edu.ifmg.libraryspirit.items.Theme;
 
 import java.util.List;
 
+/**
+ * Uma etapa do confronto com o Grande Tomo. Cada etapa tem um tema, uma lista
+ * de ameaças (uma por rodada) e a página mágica exigida para selá-la.
+ *
+ * @author Grupo O Espírito da Biblioteca
+ * @version 1.0
+ */
 public class SealingStage {
-    /** Guarda o número da rodada atual do comfronto final.*/
+    /** Aviso exibido quando todas as ameaças da etapa já foram superadas. */
+    public static final String THREATS_DONE_MESSAGE =
+            "As ameaças terminaram. Use a página mágica correspondente.";
+
+    /** Guarda o número da rodada atual do confronto final.*/
     private int currentRound = 1;
     /** Guarda o tema da etapa.*/
     private  Theme theme;
-    /** Guarda a lista de ameaças d etapa.*/
+    /** Guarda a lista de ameaças da etapa.*/
     private List<Threat> threats;
-    /** Guarda o nome da pagina.*/
+    /** Guarda o nome da página.*/
     private String requiredPage;
 
+    /**
+     * Cria uma etapa do chefe final.
+     *
+     * @param theme tema da etapa
+     * @param threats ameaças da etapa, uma por rodada
+     * @param requiredPage nome do tema da página exigida (ex.: "terror")
+     */
     public SealingStage(Theme theme,List<Threat> threats, String requiredPage){
         this.theme = theme;
         this.threats =threats;
@@ -39,6 +57,9 @@ public class SealingStage {
         return currentRound;
     }
 
+    /**
+     * Volta a etapa para a primeira rodada.
+     */
     public void resetRounds () {
         currentRound = 1;
 
@@ -51,6 +72,9 @@ public class SealingStage {
         return threats;
 
     }
+    /**
+     * Passa para a próxima rodada, se ainda houver ameaças.
+     */
     public void advanceRound() {
         if (currentRound <= threats.size()) {
             currentRound++;

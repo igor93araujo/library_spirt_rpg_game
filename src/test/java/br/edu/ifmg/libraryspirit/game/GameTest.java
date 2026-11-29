@@ -29,7 +29,7 @@ class GameTest {
         output = new FakeOutput();
         Parser parser = new Parser(new ByteArrayInputStream(typed.getBytes(StandardCharsets.UTF_8)));
         CommandWords words = new CommandWords();
-        words.register("ajuda", new HelpCommand(output, words));
+        words.register("ajuda", new HelpCommand(output));
         words.register("sair", new QuitCommand(output));
         Player player = new Player(new Room("Você está no Hall de Entrada."));
 
@@ -49,9 +49,9 @@ class GameTest {
         playWith("ajuda\nsair\najuda\n");
 
         String text = output.getAllText();
-        assertTrue(text.contains("Comandos: ajuda sair"));
+        assertTrue(text.contains("Ações possíveis:"));
         // O segundo "ajuda" não roda, porque o jogo já terminou.
-        assertEquals(text.indexOf("Comandos:"), text.lastIndexOf("Comandos:"));
+        assertEquals(text.indexOf("Ações possíveis:"), text.lastIndexOf("Ações possíveis:"));
     }
 
     @Test

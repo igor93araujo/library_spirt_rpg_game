@@ -14,15 +14,24 @@ import br.edu.ifmg.libraryspirit.ui.FakeOutput;
 class HelpCommandTest {
 
     @Test
-    void listsAvailableCommandsAndDoesNotEndGame() {
+    void explainsEveryActionAndDoesNotEndGame() {
         FakeOutput output = new FakeOutput();
         CommandWords words = new CommandWords();
-        words.register("ajuda", new HelpCommand(output, words));
+        words.register("ajuda", new HelpCommand(output));
         words.register("sair", new QuitCommand(output));
 
         boolean ends = words.get("ajuda").execute("");
 
         assertFalse(ends);
-        assertTrue(output.getAllText().contains("Comandos: ajuda sair"));
+        String text = output.getAllText();
+        for (String usage : new String[] {
+                "ir <direção>", "olhar", "pegar <item>", "usar <item>", "inventario",
+                "status", "responder <texto>", "desviar, pular,", "abaixar, esconder",
+                "ajuda", "sair"}) {
+            assertTrue(text.contains(usage), "Falta na ajuda: " + usage);
+        }
+        assertTrue(text.contains("ex: ir oeste"));
+        assertTrue(text.contains("ex: pegar chave de bronze"));
+        assertTrue(text.contains("ex: usar marcador de vida"));
     }
 }

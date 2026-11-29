@@ -7,6 +7,9 @@ package br.edu.ifmg.libraryspirit.ui;
  * @version 1.0
  */
 public class ConsoleOutput implements Output {
+    /** Cria uma saída que escreve no terminal ({@code System.out}). */
+    public ConsoleOutput() {
+    }
 
     /**
      * Escreve o texto no terminal sem pular linha.

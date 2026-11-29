@@ -3,7 +3,6 @@ package br.edu.ifmg.libraryspirit.commands;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
 
 import br.edu.ifmg.libraryspirit.characters.Player;
@@ -14,7 +13,7 @@ import br.edu.ifmg.libraryspirit.ui.FakeOutput;
 import br.edu.ifmg.libraryspirit.world.Room;
 
 /**
- * Testes de {@link UseCommand} e {@link StatusCommand}.
+ * Testes de {@link UseCommand}.
  */
 class UseCommandTest {
 
@@ -46,13 +45,5 @@ class UseCommandTest {
         player.addItem(new MagicPage(Theme.HORROR));
         new UseCommand(output, player).execute("pagina do terror");
         assertTrue(player.hasItem("pagina do terror"));
-    }
-
-    @Test
-    void statusShowsLivesAndShield() {
-        player.giveShield();
-        new StatusCommand(output, player).execute("");
-        assertTrue(output.getAllText().contains("Vidas: 3"));
-        assertTrue(output.getAllText().contains("Escudo: ativo"));
     }
 }

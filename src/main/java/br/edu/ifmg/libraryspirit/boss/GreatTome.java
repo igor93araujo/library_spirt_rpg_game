@@ -17,8 +17,10 @@ import java.util.List;
  */
 public class GreatTome {
 
+    /** As três etapas do confronto, na ordem em que acontecem. */
     private List<SealingStage> stages;
 
+    /** Posição da etapa atual na lista de etapas. */
     private int currentStageIndex = 0;
 
     /**
@@ -120,6 +122,8 @@ public class GreatTome {
 
     /**
      * Retorna as três etapas do chefe final.
+     *
+     * @return lista com as etapas, na ordem do confronto
      */
     public List<SealingStage> getStages() {
         return stages;
@@ -128,6 +132,8 @@ public class GreatTome {
     /**
      * Retorna a etapa atual ou null
      * quando todas estiverem concluídas.
+     *
+     * @return a etapa atual, ou {@code null} se o chefe já foi derrotado
      */
     public SealingStage getCurrentStage() {
 
@@ -140,6 +146,8 @@ public class GreatTome {
 
     /**
      * Verifica se o Grande Tomo foi derrotado.
+     *
+     * @return {@code true} se as três etapas foram concluídas
      */
     public boolean isDefeated() {
         return currentStageIndex >= stages.size();

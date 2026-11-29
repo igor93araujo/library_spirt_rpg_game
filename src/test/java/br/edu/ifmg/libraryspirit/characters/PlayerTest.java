@@ -90,4 +90,43 @@ class PlayerTest {
         player.restoreLives();
         assertEquals(3, player.getLives());
     }
+
+    @Test
+    void describesEmptyAndFilledInventory() {
+        Player player = new Player(new Room("Hall"));
+        assertEquals("Você não carrega nada.", player.getInventoryDescription());
+        player.addItem(new SimpleItem("vela"));
+        assertEquals("Você carrega: vela", player.getInventoryDescription());
+    }
+
+    @Test
+    void statusShowsLivesShieldAndInventory() {
+        Player player = new Player(new Room("Hall"));
+        player.giveShield();
+        player.takeDamage();
+        player.addItem(new SimpleItem("vela"));
+        String status = player.getStatusDescription();
+        assertTrue(status.contains("Vidas: 3"));
+        assertTrue(status.contains("Escudo: inativo"));
+        assertTrue(status.contains("vela"));
+    }
+
+    @Test
+    void addLifeAndNeverGoesBelowZero() {
+        Player player = new Player(new Room("Hall"));
+        player.addLife();
+        assertEquals(4, player.getLives());
+        for (int i = 0; i < 10; i++) {
+            player.takeDamage();
+        }
+        assertEquals(0, player.getLives());
+    }
+
+    @Test
+    void reportsItemPresenceByName() {
+        Player player = new Player(new Room("Hall"));
+        assertFalse(player.hasItem("vela"));
+        player.addItem(new SimpleItem("vela"));
+        assertTrue(player.hasItem("vela"));
+    }
 }
