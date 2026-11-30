@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama de Classes - O Espírito da Biblioteca</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  #wrap { width: 100%; text-align: center; }
+  #wrap svg { max-width: 100% !important; height: auto !important; }
+  @media print {
+    #wrap svg { display: block; margin: 0 auto; width: 400mm !important; height: 270mm !important; max-width: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+<pre class="mermaid">
+classDiagram
+    direction LR
+
+    class Main
+    class Game
+    class Parser
+    class ParsedInput
+    class CommandWords
+    class Command {
+        &lt;&lt;interface&gt;&gt;
+    }
+    class Output {
+        &lt;&lt;interface&gt;&gt;
+    }
+    class ConsoleOutput
+
+    class GoCommand
+    class LookCommand
+    class TakeCommand
+    class InventoryCommand
+    class AnswerCommand
+    class UseCommand
+    class StatusCommand
+    class DodgeCommand
+    class HelpCommand
+    class QuitCommand
+
+    class Player
+    class Threat
+    class Item {
+        &lt;&lt;abstract&gt;&gt;
+    }
+    class Key
+    class MagicPage
+    class Bookmark
+    class BookmarkType {
+        &lt;&lt;enumeration&gt;&gt;
+    }
+    class Theme {
+        &lt;&lt;enumeration&gt;&gt;
+    }
+    class Inventory
+    class Room
+    class Door
+    class Riddle
+    class WorldBuilder
+    class GreatTome
+    class SealingStage
+
+    Main ..&gt; Game : cria
+    Main ..&gt; WorldBuilder : usa
+    Main ..&gt; GreatTome : cria
+    Main ..&gt; CommandWords : registra
+
+    Game --&gt; Parser
+    Game --&gt; Output
+    Game --&gt; CommandWords
+    Game --&gt; Player
+    Parser ..&gt; ParsedInput : cria
+    Game ..&gt; ParsedInput
+    CommandWords o-- "*" Command
+
+    Output &lt;|.. ConsoleOutput
+
+    Command &lt;|.. GoCommand
+    Command &lt;|.. LookCommand
+    Command &lt;|.. TakeCommand
+    Command &lt;|.. InventoryCommand
+    Command &lt;|.. AnswerCommand
+    Command &lt;|.. UseCommand
+    Command &lt;|.. StatusCommand
+    Command &lt;|.. DodgeCommand
+    Command &lt;|.. HelpCommand
+    Command &lt;|.. QuitCommand
+
+    GoCommand --&gt; Player
+    GoCommand --&gt; GreatTome
+    LookCommand --&gt; Player
+    TakeCommand --&gt; Player
+    InventoryCommand --&gt; Player
+    AnswerCommand --&gt; Player
+    UseCommand --&gt; Player
+    UseCommand --&gt; GreatTome
+    StatusCommand --&gt; Player
+    DodgeCommand --&gt; Player
+    DodgeCommand --&gt; GreatTome
+
+    Player --&gt; Room : currentRoom
+    Player *-- Inventory
+    Inventory o-- "*" Item
+    Room *-- Inventory : items
+    Room --&gt; "*" Room : exits
+    Room o-- "*" Door
+    Room o-- "*" Threat
+    Door --&gt; "0..1" Riddle
+
+    Item &lt;|-- Key
+    Item &lt;|-- MagicPage
+    Item &lt;|-- Bookmark
+    Bookmark --&gt; BookmarkType
+    MagicPage --&gt; Theme
+
+    WorldBuilder ..&gt; Room : cria
+
+    GreatTome *-- "3" SealingStage
+    SealingStage --&gt; Theme
+    SealingStage o-- "*" Threat
+</pre>
+</div>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", maxTextSize: 200000, class: { hideEmptyMembersBox: true } });
+</script>
+</body>
+</html>
